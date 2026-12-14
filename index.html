@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>课程分类｜灵犀AI学院</title>
+  <script src="style-switch.js" data-style="academy"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style-switch.css">
+  <script src="data.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="book" aria-hidden="true"></span>灵犀AI学院</a>
+      <nav aria-label="主导航">
+        <a href="index.html#categories">课程分类</a>
+        <a href="index.html#guide">学习路径</a>
+        <a class="btn" href="category-01.html">小白入门 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <img src="assets/hero-guide.jpg" alt="在窗边用笔记本电脑学习">
+      <div class="welcome">
+        <div class="kicker">给第一次接触 AI 的你</div>
+        <h1>从看懂 AI，到用 AI <em>做事。</em></h1>
+        <p>从八个学习方向中，找到适合你手头任务的课程示例。</p>
+        <div class="actions">
+          <a class="btn primary" href="category-01.html">从 01 AI 基础通识开始 →</a>
+          <a class="btn" href="#categories">浏览全部分类 ↓</a>
+        </div>
+      </div>
+    </section>
+    <nav id="guide" aria-label="小白学习路径">
+      <h2>小白学习路径</h2>
+      <a href="category-01.html"><small>起步</small>01 AI 基础通识</a>
+      <span aria-hidden="true">→</span>
+      <a href="category-05.html"><small>启动重点</small>05 AI 写作与自媒体</a>
+      <span aria-hidden="true">→</span>
+      <a href="#categories">按兴趣探索其他方向</a>
+    </nav>
+    <section id="categories">
+      <div class="section-title">
+        <h2>八个课程分类</h2>
+        <span>选择一个方向，查看示例课程</span>
+      </div>
+      <div id="cat-grid"></div>
+    </section>
+  </main>
+  <script>
+    document.getElementById('cat-grid').innerHTML = categories.map(([id, name, summary]) => `
+      <a class="cat" href="category-${id}.html">
+        <div class="cover">
+          <img class="cat-thumb" src="assets/cat-${id}.jpg" alt="">
+          <span>${id}</span>
+        </div>
+        <div class="caption">
+          <header><h3>${name}</h3><span>查看示例 ↗</span></header>
+          <p>${summary}</p>
+        </div>
+      </a>
+    `).join('');
+  </script>
+  <footer class="wrap footer">灵犀AI学院 · 课程分类预览 · 示例课程均标有「示例」</footer>
+</body>
+</html>

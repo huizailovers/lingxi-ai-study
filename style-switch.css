@@ -1,0 +1,37 @@
+.style-switch {
+  display: flex;
+  margin: 0 auto 0 24px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--blue2, var(--mint));
+}
+.style-switch button {
+  border: 0;
+  border-radius: inherit;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+.style-switch button:hover { background: white }
+.nav .style-switch button[aria-pressed="false"] {
+  color: #172033;
+}
+.style-switch button[aria-pressed="true"] {
+  background: var(--green, var(--blue));
+  color: white;
+  font-weight: bold;
+}
+@media (max-width: 680px) {
+  .masthead .wrap, .nav .wrap { flex-wrap: wrap; row-gap: 5px }
+  .style-switch { margin: 0 0 0 auto }
+  .style-switch button { padding-inline: 9px }
+  .masthead nav, .nav .navlinks { width: 100%; justify-content: center }
+  .masthead .wrap { padding-block: 6px }
+  .nav { height: auto; padding-block: 6px }
+}

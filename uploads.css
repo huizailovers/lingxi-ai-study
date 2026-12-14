@@ -1,0 +1,36 @@
+.uploaded { overflow-wrap: anywhere }
+.course.uploaded p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.uploaded .description { white-space: pre-wrap }
+.uploaded .filename { margin-bottom: 14px }
+.uploaded .detail-category-link { display: block; margin-top: 26px }
+.detail.uploaded .link {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+.uploaded .course-type {
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  color: var(--green, var(--blue));
+  background: var(--blue2, var(--mint));
+  font-weight: bold;
+}
+.uploaded .paper, .uploaded .course-content { min-width: 0 }
+.uploaded .article-text { white-space: pre-wrap }
+.uploaded .article-image, .uploaded video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+  border-radius: 10px;
+}
+.uploaded video { max-height: 75vh; background: #111 }

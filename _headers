@@ -1,0 +1,65 @@
+# auto-generated for extensionless API paths
+/courses/01
+  Content-Type: application/json; charset=utf-8
+/courses/02
+  Content-Type: application/json; charset=utf-8
+/courses/03
+  Content-Type: application/json; charset=utf-8
+/courses/04
+  Content-Type: application/json; charset=utf-8
+/courses/05
+  Content-Type: application/json; charset=utf-8
+/courses/054778cb80734224a5217583718b71a0
+  Content-Type: application/json; charset=utf-8
+/courses/06
+  Content-Type: application/json; charset=utf-8
+/courses/07
+  Content-Type: application/json; charset=utf-8
+/courses/08
+  Content-Type: application/json; charset=utf-8
+/courses/356975eb84af4e82a58de2c38cec278f
+  Content-Type: application/json; charset=utf-8
+/courses/5bfb0628243249b0a249f42d09072933
+  Content-Type: application/json; charset=utf-8
+/courses/78e6805795314134966757aa0935f9f2
+  Content-Type: application/json; charset=utf-8
+/courses/a82abe8d8c024bbca3587c7ed6d345f7
+  Content-Type: application/json; charset=utf-8
+/courses/a9af41cca1374dd7a97ff53cf61523d1
+  Content-Type: application/json; charset=utf-8
+/courses/ad5ebbeedee146f8aeec1dde661be283
+  Content-Type: application/json; charset=utf-8
+/courses/c73bf21ca18c4b08963bfc3f2f9cee82
+  Content-Type: application/json; charset=utf-8
+/courses/da941769a43f4c91b6003a5340d43694
+  Content-Type: application/json; charset=utf-8
+/files/054778cb80734224a5217583718b71a0/0
+  Content-Type: image/png
+/files/054778cb80734224a5217583718b71a0/1
+  Content-Type: image/png
+/files/356975eb84af4e82a58de2c38cec278f/0
+  Content-Type: image/png
+/files/356975eb84af4e82a58de2c38cec278f/1
+  Content-Type: image/png
+/files/5bfb0628243249b0a249f42d09072933/0
+  Content-Type: image/jpeg
+/files/5bfb0628243249b0a249f42d09072933/1
+  Content-Type: image/jpeg
+/files/78e6805795314134966757aa0935f9f2/0
+  Content-Type: image/png
+/files/a82abe8d8c024bbca3587c7ed6d345f7
+  Content-Type: video/webm
+/files/a9af41cca1374dd7a97ff53cf61523d1/0
+  Content-Type: image/png
+/files/ad5ebbeedee146f8aeec1dde661be283/0
+  Content-Type: image/png
+/files/ad5ebbeedee146f8aeec1dde661be283/1
+  Content-Type: image/png
+/files/c73bf21ca18c4b08963bfc3f2f9cee82/0
+  Content-Type: image/png
+/files/c73bf21ca18c4b08963bfc3f2f9cee82/1
+  Content-Type: image/png
+/files/c73bf21ca18c4b08963bfc3f2f9cee82/2
+  Content-Type: image/png
+/files/da941769a43f4c91b6003a5340d43694/0
+  Content-Type: image/png

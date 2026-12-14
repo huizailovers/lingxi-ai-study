@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../../style-switch.js" data-style="anime"></script><title>课程详情｜灵犀AI学院</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../../style-switch.css"><script src="data.js"></script><link rel="stylesheet" href="/uploads.css">
+  <script defer src="/uploads.js"></script>
+</head><body><header class="nav"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="index.html"><b>灵犀</b>AI学院</a><nav class="navlinks"><a href="index.html">课程分类</a><a href="category-01.html">学习起点</a><a href="index.html#guide">学习建议</a></nav></div></header><main class="wrap"><article class="detail" id="detail"></article></main><footer class="footer"><div class="wrap"><a class="back" id="back" href="index.html">← 返回分类页</a><br><br>灵犀AI学院 · 课程分类预览</div></footer><script>
+    if (!new URLSearchParams(location.search).has('upload')) {
+const q=new URLSearchParams(location.search),key=q.get('key')||'ai-foundation',i=Number(q.get('i')||0),cat=q.get('cat')||'01',item=(courses[key]||courses['ai-foundation'])[i]||courses['ai-foundation'][0];const category = categories.find(entry => entry[0] === cat);
+if (!category) {
+  throw new Error(`未找到分类：${cat}`);
+}
+const categoryName = category[1];
+const categoryIndex = categories.findIndex(entry => entry[0] === cat);
+if (categoryIndex < 0) {
+  throw new Error(`未找到分类索引：${cat}`);
+}
+const currentCourses = courses[key];
+if (!Array.isArray(currentCourses) || !currentCourses[i]) {
+  throw new Error(`未找到示例课程：${key}/${i}`);
+}
+const nextItem = currentCourses[Number(i) + 1];
+const nextCategory = categories[(categoryIndex + 1) % categories.length];
+const nextHref = nextItem
+  ? `course.html?cat=${encodeURIComponent(cat)}&key=${encodeURIComponent(key)}&i=${Number(i) + 1}`
+  : `category-${nextCategory[0]}.html`;
+const nextText = nextItem ? nextItem[0] : `查看${nextCategory[1]}分类`;
+document.getElementById('detail').innerHTML=`<img class="detail-category-thumb" src="assets/course-${cat}-${i}.jpg" alt="所属分类插画"><div class="crumb">灵犀AI学院 / <a href="category-${cat}.html">${categoryName}</a> / 示例课程</div><h1>${item[0]}</h1><div class="meta"><span class="tag">示例</span><span class="category-label">${categoryName}</span><span>入门</span></div><p class="lead">${item[1]}</p><div class="note"><b>这是课程结构示例</b><br>当前页面只用于展示灵犀AI学院的课程分类与详情组织方式，不代表已经开课，也不包含完整课程内容、视频或课时目录。</div><h2>示例说明</h2><ul><li>适合第一次接触这个主题的小白</li><li>从一个具体场景开始，逐步理解基本方法</li><li>练习后可回到分类页，继续查看同方向的其他示例</li></ul><h2>先看懂什么</h2><ul><li>先理解「${item[0]}」要处理的主题和使用场景。</li><li>重点看懂${item[1]}</li><li>结合这些内容，判断自己是否想继续了解这个方向的基本方法。</li></ul><h2>适合谁</h2><p>第一次接触「${categoryName}」的小白，想先判断这个方向是否适合自己。</p><h2>下一步</h2><p><a class="detail-next-link" href="${nextHref}">${nextText}</a></p><p><a class="detail-category-link" href="category-${cat}.html">回到所属分类，查看同方向的其他示例</a></p>`;document.getElementById('back').href='category-'+cat+'.html'
+    }
+  </script></body></html>

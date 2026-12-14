@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>课程详情｜灵犀AI学院</title>
+  <script src="style-switch.js" data-style="academy"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style-switch.css">
+  <script src="data.js"></script>
+  <link rel="stylesheet" href="/uploads.css">
+  <script defer src="/uploads.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="book" aria-hidden="true"></span>灵犀AI学院</a>
+      <nav aria-label="主导航">
+        <a href="index.html#categories">课程分类</a>
+        <a href="index.html#guide">学习路径</a>
+        <a class="btn" href="category-01.html">小白入门 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="crumb" aria-label="面包屑">
+      <a href="index.html#categories">课程分类</a> /
+      <a id="back"></a> / <span id="kind">示例课程</span>
+    </nav>
+    <article id="detail"></article>
+  </main>
+  <script>
+    const query = new URLSearchParams(location.search);
+    if (query.has('upload')) {
+      document.querySelector('#kind').textContent = '课程详情';
+    } else {
+      const category = categories.find(([id]) => id === query.get('cat'))
+        || categories.find(entry => entry[3] === query.get('key')) || categories[0];
+      const [id, name, summary, key] = category;
+      const list = courses[key];
+      const index = Number(query.get('i'));
+      const i = Number.isInteger(index) && list[index] ? index : 0;
+      const [title, description] = list[i];
+      const next = list[i + 1];
+      const nextCategory = categories[(categories.indexOf(category) + 1) % categories.length];
+      const nextHref = next ? `course.html?cat=${id}&key=${key}&i=${i + 1}`
+                            : `category-${nextCategory[0]}.html`;
+      const back = document.getElementById('back');
+      back.href = `category-${id}.html`;
+      back.textContent = name;
+      document.title = title + '｜灵犀AI学院';
+      document.getElementById('detail').innerHTML = `
+        <div class="paper">
+          <div class="meta"><span class="tag">示例</span>${id} · ${name}</div>
+          <h1>${title}</h1>
+          <section>
+            <h2>先看懂什么</h2>
+            <p>${description}</p>
+          </section>
+          <section>
+            <h2>适合谁</h2>
+            <p>第一次接触「${name}」，想通过具体任务了解 AI 能帮上什么忙的小白。</p>
+          </section>
+          <section>
+            <h2>下一步</h2>
+            <p>${next ? '下一个示例 · ' + next[0] : '下一个方向 · ' + nextCategory[1]}</p>
+            <div class="actions">
+              <a class="btn primary detail-next-link" href="${nextHref}">${next ? '下一个示例' : '下一个分类'} →</a>
+              <a class="btn detail-category-link" href="category-${id}.html">回到所属分类</a>
+            </div>
+          </section>
+        </div>
+        <aside>
+          <figure>
+            <img class="detail-category-thumb" src="assets/course-${id}-${i}.jpg" alt="${title}配图">
+            <figcaption><strong>${name}</strong><p>${summary}</p></figcaption>
+          </figure>
+          <div class="note">
+            <h2>示例说明</h2>
+            <p>本页仅展示课程结构，不代表已经开课，也不包含完整课程内容、视频或课时目录。</p>
+          </div>
+        </aside>
+      `;
+    }
+  </script>
+  <footer class="wrap footer">灵犀AI学院 · 课程分类预览</footer>
+</body>
+</html>
