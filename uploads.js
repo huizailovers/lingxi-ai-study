@@ -1,4 +1,12 @@
 (async () => {
+  const BASE = (() => {
+    const src = [...document.querySelectorAll('script[src]')]
+      .map(s => s.getAttribute('src'))
+      .find(s => s && s.includes('uploads.js'));
+    if (!src) return '';
+    const path = new URL(src, location.href).pathname;
+    return path.replace(/\/uploads\.js$/, '');
+  })();
   const grid = document.querySelector('#course-grid');
   const detail = document.querySelector('#detail');
   const upload = new URLSearchParams(location.search).get('upload');
@@ -37,7 +45,7 @@
 
   function content({id, type, body, image_count, filename}) {
     const section = element('section', 'course-content');
-    const url = '/files/' + id;
+    const url = BASE + '/files/' + id;
     if (type === 'article') {
       section.append(element('h2', '', '课程正文'), element('p', 'article-text', body));
       for (let index = 0; index < image_count; index++) {
@@ -92,7 +100,7 @@
   const key = grid ? location.pathname.match(/category-(\d{2})/)[1] : upload;
   try {
     if (!grid && !/^[a-f0-9]{32}$/.test(key)) throw new Error();
-    const response = await fetch('/courses/' + key);
+    const response = await fetch(BASE + '/courses/' + key);
     if (!response.ok) throw new Error();
     const rows = await response.json();
     if (grid) {
